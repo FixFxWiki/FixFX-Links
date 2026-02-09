@@ -1,4 +1,4 @@
-import { LinkHubProfile, LinkItem, SocialLink, LinkCategory, Playlist } from "@/types/links";
+import { LinkHubProfile, LinkItem, SocialLink, LinkCategory } from "@/types/links";
 import linksClient from "@/lib/links/client";
 
 export function getProfile(): LinkHubProfile {
@@ -29,18 +29,4 @@ export function getLinkById(linkId: string): LinkItem | undefined {
   return linksClient.getLinkById(linkId);
 }
 
-export function getPlaylist(): Playlist {
-  return linksClient.getPlaylist();
-}
-
-export function getGallery() {
-  return linksClient.getGallery();
-}
-
-export function getGalleryItemsByCategory(categoryId: string) {
-  return linksClient.getGalleryItemsByCategory(categoryId);
-}
-
-export function getGalleryItemsByTag(tag: string) {
-  return linksClient.getGalleryItemsByTag(tag);
-}
+export type { LinkHubProfile as Profile };

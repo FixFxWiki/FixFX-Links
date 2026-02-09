@@ -7,27 +7,20 @@ import Link from 'next/link';
 import { LinkHubProfile, LinkItem, SocialLink } from '@/types/links';
 import * as IoIcons from 'react-icons/io5';
 import { IoArrowForward } from 'react-icons/io5';
-import PlaylistSection from './PlaylistSection';
-import GallerySection from './GallerySection';
-import { Profile, Playlist, getGallery } from '@/data/linksData';
+import { Profile } from '@/data/linksData';
 import { BackgroundEffects } from '@/components/ui/BackgroundEffects';
 import ThemeSwitcherButton from '@/components/links/ThemeSwitcherButton';
 import { useSearchParams, useRouter } from 'next/navigation';
 
 interface LinkHubContentProps {
     profile: Profile;
-    playlist: Playlist;
 }
 
-export default function LinkHubContent({ profile, playlist }: LinkHubContentProps) {
+export default function LinkHubContent({ profile }: LinkHubContentProps) {
     const searchParams = useSearchParams();
     const router = useRouter();
     const [activeCategory, setActiveCategory] = useState<string | null>(null);
-    const [showPlaylist, setShowPlaylist] = useState<boolean>(false);
-    const [showGallery, setShowGallery] = useState<boolean>(false);
     const [activeSection, setActiveSection] = useState('links');
-
-    const gallery = getGallery();
 
     // Handle query parameters on component mount and when they change
     useEffect(() => {
@@ -35,44 +28,22 @@ export default function LinkHubContent({ profile, playlist }: LinkHubContentProp
         if (section) {
             const normalizedSection = section.toLowerCase();
             switch (normalizedSection) {
-                case 'gallery':
-                case 'galary': // Handle the typo from your example
-                    setShowGallery(true);
-                    setShowPlaylist(false);
-                    setActiveCategory(null);
-                    setActiveSection('gallery');
-                    break;
-                case 'playlist':
-                case 'music':
-                    setShowPlaylist(true);
-                    setShowGallery(false);
-                    setActiveCategory(null);
-                    setActiveSection('playlist');
-                    break;
                 case 'projects':
-                    setShowPlaylist(false);
-                    setShowGallery(false);
                     setActiveCategory('projects');
                     setActiveSection('projects');
                     break;
                 case 'services':
-                    setShowPlaylist(false);
-                    setShowGallery(false);
                     setActiveCategory('services');
                     setActiveSection('services');
                     break;
                 case 'links':
                 default:
-                    setShowGallery(false);
-                    setShowPlaylist(false);
                     setActiveCategory(null);
                     setActiveSection('links');
                     break;
             }
         } else {
             // Default to links if no section specified
-            setShowGallery(false);
-            setShowPlaylist(false);
             setActiveCategory(null);
             setActiveSection('links');
         }
@@ -97,30 +68,14 @@ export default function LinkHubContent({ profile, playlist }: LinkHubContentProp
         updateURL(section);
 
         switch (section) {
-            case 'gallery':
-                setShowGallery(true);
-                setShowPlaylist(false);
-                setActiveCategory(null);
-                break;
-            case 'playlist':
-                setShowPlaylist(true);
-                setShowGallery(false);
-                setActiveCategory(null);
-                break;
             case 'projects':
-                setShowGallery(false);
-                setShowPlaylist(false);
                 setActiveCategory('projects');
                 break;
             case 'services':
-                setShowGallery(false);
-                setShowPlaylist(false);
                 setActiveCategory('services');
                 break;
             case 'links':
             default:
-                setShowGallery(false);
-                setShowPlaylist(false);
                 setActiveCategory(null);
                 break;
         }
@@ -193,7 +148,7 @@ export default function LinkHubContent({ profile, playlist }: LinkHubContentProp
                         </div>
                     </motion.div>
 
-                    {/* Category filter - Modified to include gallery tab */}
+                    {/* Category filter - Link sections only */}
                     <motion.div
                         className="flex flex-wrap justify-center gap-2 mb-8"
                         initial={{ opacity: 0, y: 10 }}
@@ -202,14 +157,12 @@ export default function LinkHubContent({ profile, playlist }: LinkHubContentProp
                     >
                         <button
                             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors
-                                    ${activeCategory === null && !showPlaylist && !showGallery
+                                    ${activeCategory === null
                                     ? 'bg-primary-800/40 text-primary-300 border border-primary-700/40'
                                     : 'bg-card text-color-text-muted border border-color-border hover:bg-card-alt'
                                 }`}
                             onClick={() => {
                                 setActiveCategory(null);
-                                setShowPlaylist(false);
-                                setShowGallery(false);
                                 setActiveSection('links');
                                 handleSectionChange('links');
                             }}
@@ -220,14 +173,12 @@ export default function LinkHubContent({ profile, playlist }: LinkHubContentProp
                         {/* Projects Tab */}
                         <button
                             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors
-                                    ${activeCategory === 'projects' && !showPlaylist && !showGallery
+                                    ${activeCategory === 'projects'
                                     ? 'bg-primary-800/40 text-primary-300 border border-primary-700/40'
                                     : 'bg-card text-color-text-muted border border-color-border hover:bg-card-alt'
                                 }`}
                             onClick={() => {
                                 setActiveCategory('projects');
-                                setShowPlaylist(false);
-                                setShowGallery(false);
                                 setActiveSection('projects');
                                 handleSectionChange('projects');
                             }}
@@ -238,93 +189,36 @@ export default function LinkHubContent({ profile, playlist }: LinkHubContentProp
                         {/* Services Tab */}
                         <button
                             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors
-                                    ${activeCategory === 'services' && !showPlaylist && !showGallery
+                                    ${activeCategory === 'services'
                                     ? 'bg-primary-800/40 text-primary-300 border border-primary-700/40'
                                     : 'bg-card text-color-text-muted border border-color-border hover:bg-card-alt'
                                 }`}
                             onClick={() => {
                                 setActiveCategory('services');
-                                setShowPlaylist(false);
-                                setShowGallery(false);
                                 setActiveSection('services');
                                 handleSectionChange('services');
                             }}
                         >
                             Services
                         </button>
-
-                        {/* Playlist Tab */}
-                        <button
-                            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors
-                                    ${showPlaylist && !showGallery
-                                    ? 'bg-primary-800/40 text-primary-300 border border-primary-700/40'
-                                    : 'bg-card text-color-text-muted border border-color-border hover:bg-card-alt'
-                                }`}
-                            onClick={() => {
-                                setActiveCategory(null);
-                                setShowPlaylist(true);
-                                setShowGallery(false);
-                                handleSectionChange('playlist');
-                            }}
-                        >
-                            Playlist
-                        </button>
-
-                        {/* Gallery Tab */}
-                        <button
-                            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors
-                                    ${showGallery && !showPlaylist
-                                    ? 'bg-primary-800/40 text-primary-300 border border-primary-700/40'
-                                    : 'bg-card text-color-text-muted border border-color-border hover:bg-card-alt'
-                                }`}
-                            onClick={() => {
-                                setActiveCategory(null);
-                                setShowGallery(true);
-                                setShowPlaylist(false);
-                                handleSectionChange('gallery');
-                            }}
-                        >
-                            Gallery
-                        </button>
                     </motion.div>
 
-                    {/* Content Area - Links, Playlist, or Gallery */}
-                    {!showPlaylist && !showGallery ? (
-                        /* Links list */
-                        <motion.div
-                            className="flex flex-col gap-4"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}
-                        >
-                            {visibleLinks.map((link, index) => (
-                                <LinkCard
-                                    key={link.id}
-                                    link={link}
-                                    index={index}
-                                    getIconComponent={getIconComponent}
-                                />
-                            ))}
-                        </motion.div>
-                    ) : showPlaylist ? (
-                        /* Playlist Section */
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}
-                        >
-                            <PlaylistSection playlist={playlist} />
-                        </motion.div>
-                    ) : (
-                        /* Gallery Section */
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}
-                        >
-                            <GallerySection gallery={gallery} />
-                        </motion.div>
-                    )}
+                    {/* Content Area - Links only */}
+                    <motion.div
+                        className="flex flex-col gap-4"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                    >
+                        {visibleLinks.map((link, index) => (
+                            <LinkCard
+                                key={link.id}
+                                link={link}
+                                index={index}
+                                getIconComponent={getIconComponent}
+                            />
+                        ))}
+                    </motion.div>
 
                     {/* Back to website link */}
                     <motion.div
