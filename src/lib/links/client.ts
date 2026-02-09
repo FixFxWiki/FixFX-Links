@@ -1,15 +1,5 @@
-import { LinkHubProfile, LinkItem, SocialLink, LinkCategory, Track, Playlist } from "@/types/links";
+import { LinkHubProfile, LinkItem, SocialLink, LinkCategory } from "@/types/links";
 import { linkHubProfile } from "./data";
-import {
-    playlist,
-    getTracksByGenre,
-    getAllGenres,
-    getTrackById,
-    rockTracks,
-    electronicTracks,
-    hipHopTracks
-} from "./data/playlist";
-import { gallery, getGalleryItemsByCategory, getGalleryItemsByTag, getFeaturedGalleryItems, getAllTags as getAllGalleryTags } from "./data/gallery";
 
 export class LinksClient {
     private static instance: LinksClient;
@@ -60,55 +50,6 @@ export class LinksClient {
 
     public updateDiscordStatus(discordStatus: any): void {
         this.profile.discord = discordStatus;
-    }
-
-    public getPlaylist(): Playlist {
-        return playlist;
-    }
-
-    public getTrackById(trackId: string): Track | undefined {
-        return getTrackById(trackId);
-    }
-
-    public getTracksByGenre(genre: string): Track[] {
-        return getTracksByGenre(genre);
-    }
-
-    public getAllGenres(): string[] {
-        return getAllGenres();
-    }
-
-    // New methods to directly access genre collections
-    public getRockTracks(): Track[] {
-        return rockTracks;
-    }
-
-    public getElectronicTracks(): Track[] {
-        return electronicTracks;
-    }
-
-    public getHipHopTracks(): Track[] {
-        return hipHopTracks;
-    }
-
-    public getGallery() {
-        return gallery;
-    }
-
-    public getGalleryItemsByCategory(categoryId: string) {
-        return getGalleryItemsByCategory(categoryId);
-    }
-
-    public getGalleryItemsByTag(tag: string) {
-        return getGalleryItemsByTag(tag);
-    }
-
-    public getFeaturedGalleryItems() {
-        return getFeaturedGalleryItems();
-    }
-
-    public getAllGalleryTags() {
-        return getAllGalleryTags();
     }
 }
 

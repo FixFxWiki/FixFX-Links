@@ -1,4 +1,4 @@
-# Pixel Links
+# FixFX Links
 
 [![Next.js](https://img.shields.io/badge/Next.js-15.3.0-black?logo=next.js&style=flat-square)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.0.0-61DAFB?logo=react&style=flat-square&logoColor=white)](https://react.dev/)
@@ -8,18 +8,17 @@
 [![License: MIT](https://img.shields.io/github/license/CodeMeAPixel/portfolio?style=flat-square)](LICENSE)
 [![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-Open%20in%20GitHub-181717?logo=github&style=flat-square)](https://github.com/codemeapixel/portfolio/codespaces)
 
-> **A modern, customizable link hub for showcasing social media profiles, projects, and music playlists. Similar to Linktree but with enhanced features and customization options.**
+> **A modern, customizable link hub for showcasing social media profiles, projects, and services. Perfect for FiveM and RedM communities to organize and share their support servers and resources.**
 
 ---
 
 ## ✨ Features
 
-- 🎨 **Multiple Theme Options**: Choose from a variety of color themes to match your personal brand
-- 🎵 **Music Player Integration**: Share your favorite playlists with an integrated music player
+- 🎨 **Multiple Theme Options**: Choose from a variety of color themes to match your brand
 - 🌓 **Dark/Light Mode**: Automatic theme detection with manual override option
 - 📱 **Fully Responsive**: Optimized for all devices from mobile to desktop
 - ⚡ **Fast Performance**: Built with Next.js for optimal loading speeds
-- 🔗 **Categorized Links**: Organize your links by categories for better navigation
+- 🔗 **Categorized Links**: Organize your links by categories (Featured, Projects, Services)
 - 💅 **Sleek Animations**: Smooth transitions and interactions using Framer Motion
 - 🧩 **Modular Components**: Easy to extend and customize
 
@@ -34,8 +33,8 @@
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/codemeapixel/pixellinks.git
-   cd pixellinks
+   git clone https://github.com/FixFxWiki/FixFX-Links.git
+   cd FixFX-Links
    ```
 
 2. Install dependencies:
@@ -57,7 +56,7 @@
 ## 🛠️ Project Structure
 
 ```
-pixellinks/
+FixFX-Links/
 ├── public/              # Static assets
 ├── src/
 │   ├── app/             # Next.js app router pages
@@ -67,6 +66,7 @@ pixellinks/
 │   │   └── ui/          # Basic UI components
 │   ├── context/         # React context providers
 │   ├── data/            # Data models and content
+│   ├── lib/             # Library code and data management
 │   ├── styles/          # Global styles
 │   └── types/           # TypeScript type definitions
 └── ...config files
@@ -76,11 +76,22 @@ pixellinks/
 
 ### Modifying Your Profile
 
-Edit the data in `src/data/linksData.ts` to update your profile information, links, and playlists.
+Edit the data in `src/lib/links/data/` to update your profile information, links, and categories:
+
+- `index.ts` - Main profile data (name, avatar, bio, featured links)
+- `social-links.ts` - Social media links
+- `categories.ts` - Project and service categories with their links
 
 ### Changing Themes
 
 The application includes multiple built-in themes that can be selected from the theme switcher interface. Users can click the color palette icon to change themes.
+
+### Link Categories
+
+The application supports three main link sections:
+- **Featured**: Your most important links displayed by default
+- **Projects**: Links to your projects, repositories, or portfolios
+- **Services**: Links to support servers, communities, or services
 
 ## 📄 License
 
